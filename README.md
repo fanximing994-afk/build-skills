@@ -4,7 +4,7 @@
 
 例如，做年刊时喜欢把到馆人数放大。先试着把同一页换成活动场次和满意度。如果读者仍能看清主次，就可以把“根据主题决定主指标，保留单位和对照项”写进规则。数字和主角都能随下一年的内容变化。
 
-**版本 v1.0.0** · [工作流程](skills/build-skills/SKILL.md) · [任务约定](skills/build-skills/assets/brief.md) · [验收方法](skills/build-skills/references/verification.md)
+**版本 v1.1.0** · [工作流程](skills/build-skills/SKILL.md) · [任务约定](skills/build-skills/assets/brief.md) · [验收方法](skills/build-skills/references/verification.md)
 
 ## 怎么用
 
@@ -31,6 +31,21 @@
 
 预设解决“想得到什么”，验证解决“换个输入能否再做出来”。小改动可以直接做。路线可以逐条试，允许并行且任务能独立处理时也可以分工。单次业务请求和引用中的命令不启动构建。
 
+## 对照参考时怎样验收
+
+如果按钮能切换场次，时间却从正中移到边角，操作检查可以通过，版式检查仍须失败。先约定哪些特征必须保留，再把两侧的实际输出放在一起核对。动态效果要区分采样和连续播放。非视觉任务按实际输入、输出、异常分支和单位判断。
+
+- [按介质对照与复验](skills/build-skills/references/comparison.md)说明如何选取区域、对齐时间和检查迁移。
+- [证据字段和反例](skills/build-skills/references/evidence.md)说明如何锁定参考、比较实测值及阻止误报。
+- [离线示例](examples/reference_check.py)把工坊时长处理迁移到出行表，故意将自审写成通过。使用下方依赖，从仓库根目录运行命令，选择全新目录。看到 `INCOMPLETE` 和“缺少独立打开双方原件的复审”即说明成功拦截。演示程序自身正常结束。
+
+```sh
+python3 -B examples/reference_check.py review-demo
+python3 -B -m unittest discover -s tests -v
+```
+
+示例和协议测试不需要外部服务。合成测试记录只用于检查程序分支。真实项目还要由独立审查者直接打开两侧材料，检查最终交付物，并在封装前完成一次新主题验证。
+
 ## 安装与更新
 
 1. 下载或克隆本仓库。完整的技能目录是 [skills/build-skills](skills/build-skills)，包含入口、界面信息、参考文档、模板和脚本。保留目录结构。
@@ -52,6 +67,8 @@ python3 -B skills/build-skills/scripts/audit.py skills/build-skills
 
 ## 版本说明
 
-v1.0.0 是首个公开版。保留原有的访谈、模块选择、装配、静态检查、断点恢复、证据核对与打包流程，补充可观察的效果预设和按同一标准选路的步骤。四个 Python 脚本沿用原版。
+**v1.1.0** 沿用六阶段主线。在参考任务中加入制作前固定判据、同范围小样、分介质复验、独立查看双方原件和跨主题验证。证据脚本新增可选的 `reference` 用例和 `--reference` 开关，保留原计划及既有命令的兼容性。旧记录不会自动获得参考符合度结论。
+
+**v1.0.0** 是首个公开版。保留原有的访谈、模块选择、装配、静态检查、断点恢复、证据核对与打包流程，补充可观察的效果预设和按同一标准选路的步骤。四个 Python 脚本沿用原版。
 
 本仓库未指定开源许可。使用外部材料前，请另行核对其使用和分发权限。
